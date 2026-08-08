@@ -10,7 +10,7 @@ CV = {
         "práctica en gestión de vulnerabilidades y exposición, seguridad de "
         "identidad en Active Directory, integración de plataformas de seguridad "
         "en SIEM y concientización de usuarios. Titulado como Técnico en "
-        "Telecomunicaciones y egresado de Ingeniería en Conectividad y Redes "
+        "Telecomunicaciones y Titulado de Ingeniería en Conectividad y Redes "
         "(Duoc UC, 2023), enfocado en el aprendizaje continuo y en la aplicación "
         "de buenas prácticas y marcos de seguridad reconocidos."
     ),

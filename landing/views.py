@@ -124,13 +124,13 @@ CV = {
     "estudios": [
         {
             "periodo": "2020 – 2023",
-            "titulo": "Ingeniería en Conectividad y Redes",
-            "institucion": "Instituto Duoc UC — Egresado (2023)",
+            "titulo": "Ingeniería en Conectividad y Redes ",
+            "institucion": "Instituto Duoc UC — (Titulado-2023)",
         },
         {
             "periodo": "2017 – 2019",
-            "titulo": "Técnico en Telecomunicaciones (Titulado)",
-            "institucion": "Instituto Duoc UC",
+            "titulo": "Técnico en Telecomunicaciones ",
+            "institucion": "Instituto Duoc UC — (Titulado-2019)",
         },
         {
             "periodo": "2013 – 2016",

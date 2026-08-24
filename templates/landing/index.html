@@ -2,105 +2,114 @@
 
 {% block content %}
 
-<!-- HERO -->
-<header id="inicio" class="hero d-flex align-items-center">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-8">
-                <span class="badge text-bg-info-subtle text-info-emphasis mb-3">
-                    <i class="bi bi-shield-lock"></i> Ciberseguridad Defensiva · Blue Team
-                </span>
-                <h1 class="display-4 fw-bold mb-2">{{ cv.nombre }}</h1>
-                <h2 class="h4 text-info mb-2">{{ cv.titulo }}</h2>
-                <p class="lead text-body-secondary mb-4">{{ cv.subtitulo }}</p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="#contacto" class="btn btn-info">
-                        <i class="bi bi-envelope"></i> Contactar
-                    </a>
-                    <a href="{{ cv.contacto.linkedin_url }}" target="_blank" rel="noopener"
-                       class="btn btn-outline-light">
-                        <i class="bi bi-linkedin"></i> LinkedIn
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 text-center">
-                <div class="avatar-ring mx-auto">
-                    <i class="bi bi-person-badge"></i>
-                </div>
-            </div>
+<!-- ===== HERO ===== -->
+<header id="inicio" class="hero">
+    <div class="hero__inner">
+        <div class="hero__prompt">
+            <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+            <span class="hero__cmd" id="heroCmd"></span><span class="cursor">█</span>
         </div>
+
+        <h1 class="hero__name">SEBASTIAN</h1>
+
+        <p class="hero__role">&gt;&gt;&gt; ANALISTA DE CIBERSEGURIDAD &lt;&lt;&lt;</p>
+        <p class="hero__tags">eSOC / MSSP &nbsp;|&nbsp; Gestión de Vulnerabilidades &nbsp;|&nbsp; Blue Team Defensor</p>
+
+        <a href="#contacto" class="btn-exec">[ ./contactar.sh ]</a>
     </div>
+    <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar">▼</a>
 </header>
 
-<!-- PERFIL -->
-<section id="sobre-mi" class="py-5">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-person-vcard text-info"></i> Perfil</h2>
-        <p class="fs-5 text-body-secondary">{{ cv.perfil }}</p>
+<!-- ===== PERFIL ===== -->
+<section id="sobre-mi" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/perfil</span><span class="prompt-dollar">$</span>
+                cat perfil.md
+            </span>
+        </div>
+        <div class="window__body">
+            <p class="profile-text">{{ cv.perfil }}</p>
+        </div>
     </div>
 </section>
 
-<!-- EXPERIENCIA -->
-<section id="experiencia" class="py-5 bg-body-tertiary">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-briefcase text-info"></i> Experiencia Profesional</h2>
-        <div class="row g-4">
+<!-- ===== EXPERIENCIA (log stream) ===== -->
+<section id="experiencia" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/experiencia</span><span class="prompt-dollar">$</span>
+                tail -f /var/log/career.log
+            </span>
+        </div>
+        <div class="window__body">
             {% for exp in cv.experiencia %}
-            <div class="col-12">
-                <div class="card h-100 card-hover">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
-                            <h3 class="h5 mb-0">{{ exp.cargo }}</h3>
-                            <span class="badge text-bg-secondary align-self-start">{{ exp.periodo }}</span>
-                        </div>
-                        <p class="text-info mb-2 fw-semibold">{{ exp.empresa }}</p>
-                        <p class="text-body-secondary mb-0">{{ exp.detalle }}</p>
-                    </div>
+            <article class="log">
+                <div class="log__head">
+                    [ <span class="k">TIMESTAMP</span>: <span class="v-amber">{{ exp.periodo }}</span> ] &mdash;
+                    [ <span class="k">PROCESS</span>: <span class="v-green">{{ exp.empresa }}</span> ]
                 </div>
-            </div>
+                <div class="log__title"><span class="run">EJECUTANDO:</span> {{ exp.cargo }}</div>
+                <div class="log__body">{{ exp.detalle }}</div>
+            </article>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- PROYECTOS -->
-<section id="proyectos" class="py-5">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-diagram-3 text-info"></i> Proyectos y Aprendizaje</h2>
-        <div class="row g-4">
-            {% for p in cv.proyectos %}
-            <div class="col-md-6">
-                <div class="card h-100 card-hover">
-                    <div class="card-body">
-                        <h3 class="h6 text-info">{{ p.titulo }}</h3>
-                        <p class="text-body-secondary small mb-0">{{ p.detalle }}</p>
-                    </div>
-                </div>
+<!-- ===== PROYECTOS ===== -->
+<section id="proyectos" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/proyectos</span><span class="prompt-dollar">$</span>
+                ls -la ./labs/
+            </span>
+        </div>
+        <div class="window__body">
+            <div class="grid-cards">
+                {% for p in cv.proyectos %}
+                <article class="card-file">
+                    <div class="card-file__name">&gt;_ {{ p.titulo }}</div>
+                    <p class="card-file__desc">{{ p.detalle }}</p>
+                </article>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- SKILLS: habilidades + herramientas -->
-<section id="skills" class="py-5 bg-body-tertiary">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-tools text-info"></i> Habilidades y Herramientas</h2>
-        <div class="row g-4">
-            <div class="col-lg-5">
-                <h3 class="h5 mb-3">Habilidades</h3>
-                <div class="d-flex flex-wrap gap-2">
-                    {% for h in cv.habilidades %}
-                    <span class="badge rounded-pill text-bg-dark border border-info-subtle py-2 px-3">{{ h }}</span>
-                    {% endfor %}
+<!-- ===== SKILLS: habilidades + herramientas ===== -->
+<section id="skills" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/skills</span><span class="prompt-dollar">$</span>
+                cat habilidades.txt &amp;&amp; ./stack.sh
+            </span>
+        </div>
+        <div class="window__body">
+            <div class="grid-skills">
+                {% for h in cv.habilidades %}
+                <div class="skill-cell">
+                    <span class="skill-cell__ico">&gt;_</span>
+                    <span class="skill-cell__label">{{ h }}</span>
                 </div>
+                {% endfor %}
             </div>
-            <div class="col-lg-7">
-                <h3 class="h5 mb-3">Herramientas</h3>
+
+            <div class="stack">
+                <div class="stack__title"># stack &amp; herramientas</div>
                 {% for grupo in cv.herramientas %}
-                <div class="mb-3">
-                    <span class="fw-semibold text-info">{{ grupo.categoria }}:</span>
-                    <span class="text-body-secondary">{{ grupo.items }}</span>
+                <div class="stack__row">
+                    <span class="stack__key">{{ grupo.categoria }}:</span>
+                    <span class="stack__val">{{ grupo.items }}</span>
                 </div>
                 {% endfor %}
             </div>
@@ -108,80 +117,84 @@
     </div>
 </section>
 
-<!-- FORMACIÓN: estudios + certificaciones + idiomas -->
-<section id="formacion" class="py-5">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-mortarboard text-info"></i> Formación</h2>
-        <div class="row g-4">
-            <div class="col-md-6">
-                <h3 class="h5 mb-3">Estudios</h3>
-                {% for e in cv.estudios %}
-                <div class="border-start border-info border-3 ps-3 mb-3">
-                    <div class="small text-body-secondary">{{ e.periodo }}</div>
-                    <div class="fw-semibold">{{ e.titulo }}</div>
-                    <div class="text-body-secondary small">{{ e.institucion }}</div>
-                </div>
-                {% endfor %}
-            </div>
-            <div class="col-md-6">
-                <h3 class="h5 mb-3">Certificaciones</h3>
-                <ul class="list-unstyled">
-                    {% for c in cv.certificaciones %}
-                    <li class="mb-2">
-                        <i class="bi bi-patch-check-fill text-info"></i> {{ c }}
-                    </li>
+<!-- ===== FORMACIÓN ===== -->
+<section id="formacion" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/formacion</span><span class="prompt-dollar">$</span>
+                cat estudios.log certificaciones.log
+            </span>
+        </div>
+        <div class="window__body">
+            <div class="grid-two">
+                <div>
+                    <div class="col-title">// ESTUDIOS</div>
+                    {% for e in cv.estudios %}
+                    <div class="edu">
+                        <div class="edu__period">{{ e.periodo }}</div>
+                        <div class="edu__title">{{ e.titulo }}</div>
+                        <div class="edu__inst">{{ e.institucion }}</div>
+                    </div>
                     {% endfor %}
-                </ul>
-                <h3 class="h5 mt-4 mb-3">Idiomas</h3>
-                {% for idioma in cv.idiomas %}
-                <div class="d-flex justify-content-between border-bottom border-secondary-subtle py-2">
-                    <span>{{ idioma.nombre }}</span>
-                    <span class="text-info">{{ idioma.nivel }}</span>
                 </div>
-                {% endfor %}
+                <div>
+                    <div class="col-title">// CERTIFICACIONES</div>
+                    <ul class="cert-list">
+                        {% for c in cv.certificaciones %}
+                        <li><span class="chk">[✓]</span> {{ c }}</li>
+                        {% endfor %}
+                    </ul>
+                    <div class="col-title" style="margin-top:1.5rem">// IDIOMAS</div>
+                    {% for idioma in cv.idiomas %}
+                    <div class="lang">
+                        <span>{{ idioma.nombre }}</span>
+                        <span class="lang__lvl">{{ idioma.nivel }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CONTACTO -->
-<section id="contacto" class="py-5 bg-body-tertiary">
-    <div class="container">
-        <h2 class="section-title"><i class="bi bi-envelope-at text-info"></i> Contacto</h2>
-        <div class="row g-3">
-            <div class="col-md-6 col-lg-3">
-                <div class="card card-hover h-100 text-center p-3">
-                    <i class="bi bi-geo-alt fs-3 text-info"></i>
-                    <div class="small text-body-secondary mt-2">Ciudad</div>
-                    <div>{{ cv.contacto.ciudad }}</div>
+<!-- ===== CONTACTO ===== -->
+<section id="contacto" class="section">
+    <div class="window reveal">
+        <div class="window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window__cmd">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/contacto</span><span class="prompt-dollar">$</span>
+                ls -l
+            </span>
+        </div>
+        <div class="window__body">
+            <div class="grid-contact">
+                <a class="exec-file" href="{{ cv.contacto.linkedin_url }}" target="_blank" rel="noopener">
+                    <span class="exec-file__perm">-rwxr-xr-x</span>
+                    <span class="exec-file__name">[ ./linkedin.sh ]</span>
+                    <span class="exec-file__hint">{{ cv.contacto.linkedin_texto }}</span>
+                </a>
+                <a class="exec-file is-hot" href="mailto:{{ cv.contacto.email }}">
+                    <span class="exec-file__perm">-rwxr-xr-x</span>
+                    <span class="exec-file__name">[ ./email.sh ]</span>
+                    <span class="exec-file__hint">{{ cv.contacto.email }}</span>
+                </a>
+                <a class="exec-file" href="tel:{{ cv.contacto.telefono }}">
+                    <span class="exec-file__perm">-rwxr-xr-x</span>
+                    <span class="exec-file__name">[ ./call.sh ]</span>
+                    <span class="exec-file__hint">{{ cv.contacto.telefono }}</span>
+                </a>
+                <div class="exec-file is-static">
+                    <span class="exec-file__perm">-rw-r--r--</span>
+                    <span class="exec-file__name">[ ./ubicacion.txt ]</span>
+                    <span class="exec-file__hint">{{ cv.contacto.ciudad }}</span>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <a href="tel:{{ cv.contacto.telefono }}" class="text-decoration-none">
-                    <div class="card card-hover h-100 text-center p-3">
-                        <i class="bi bi-telephone fs-3 text-info"></i>
-                        <div class="small text-body-secondary mt-2">Teléfono</div>
-                        <div>{{ cv.contacto.telefono }}</div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <a href="mailto:{{ cv.contacto.email }}" class="text-decoration-none">
-                    <div class="card card-hover h-100 text-center p-3">
-                        <i class="bi bi-envelope fs-3 text-info"></i>
-                        <div class="small text-body-secondary mt-2">E-mail</div>
-                        <div class="text-break">{{ cv.contacto.email }}</div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <a href="{{ cv.contacto.linkedin_url }}" target="_blank" rel="noopener" class="text-decoration-none">
-                    <div class="card card-hover h-100 text-center p-3">
-                        <i class="bi bi-linkedin fs-3 text-info"></i>
-                        <div class="small text-body-secondary mt-2">LinkedIn</div>
-                        <div>{{ cv.contacto.linkedin_texto }}</div>
-                    </div>
-                </a>
+            <div class="contact-cursor">
+                <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~/contacto</span><span class="prompt-dollar">$</span>
+                <span class="cursor">█</span>
             </div>
         </div>
     </div>

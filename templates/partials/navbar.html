@@ -1,22 +1,19 @@
-<nav class="navbar navbar-expand-lg fixed-top nav-blur border-bottom border-secondary-subtle">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#inicio">
-            <span class="text-info">&lt;/&gt;</span> Sebastián Soto
+<nav class="term-nav">
+    <div class="term-nav__inner">
+        <a class="term-nav__brand" href="#inicio">
+            <span class="prompt-user">root</span><span class="prompt-at">@</span><span class="prompt-host">seb-sec</span><span class="prompt-path">:~</span><span class="prompt-dollar">$</span>
+            <span class="term-nav__cwd">whoami</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navMenu" aria-controls="navMenu"
-                aria-expanded="false" aria-label="Menú">
-            <span class="navbar-toggler-icon"></span>
+        <button class="term-nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
         </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#sobre-mi">Perfil</a></li>
-                <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
-                <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
-                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                <li class="nav-item"><a class="nav-link" href="#formacion">Formación</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-            </ul>
-        </div>
+        <ul class="term-nav__links" id="navLinks">
+            <li><a href="#sobre-mi">./perfil</a></li>
+            <li><a href="#experiencia">./experiencia</a></li>
+            <li><a href="#proyectos">./proyectos</a></li>
+            <li><a href="#skills">./skills</a></li>
+            <li><a href="#formacion">./formacion</a></li>
+            <li><a href="#contacto" class="is-accent">./contacto</a></li>
+        </ul>
     </div>
 </nav>

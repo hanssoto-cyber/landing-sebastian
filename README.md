@@ -10,7 +10,11 @@ Landing page tipo one-page construida con **Django + Bootstrap 5 (tema dark)** c
 - Django 6.1
 - Gunicorn (servidor WSGI de producción)
 - WhiteNoise (sirve los estáticos sin depender de Nginx)
-- Bootstrap 5.3 + Bootstrap Icons (vía CDN)
+- Frontend propio: HTML + CSS (estética terminal) + JS vanilla
+- Fuentes: Orbitron + JetBrains Mono (Google Fonts, vía CDN)
+
+> Diseño: landing con estética de terminal / blue team (verde neón sobre negro,
+> secciones como ventanas de shell, efecto matrix de fondo). Sin framework CSS.
 
 ---
 
@@ -36,7 +40,8 @@ landing-sebastian/
 │   ├── partials/           # navbar.html, footer.html
 │   └── landing/index.html
 ├── static/
-│   └── css/style.css       # tema dark separado
+│   ├── css/style.css       # tema terminal
+│   └── js/terminal.js      # matrix, typing, reveal, menú móvil
 └── evidencia/              # capturas para la entrega
 ```
 
